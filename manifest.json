@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.da1nonlycheezit.config-lock",
+  "name": "Config Lock",
+  "version": "1.0.0",
+  "author": "Da1NOnlyCheezIt",
+  "description": "Lock bar, workspace, and dock layout changes until you unlock them.",
+  "license": "MIT",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "ConfigLock.qml"
+  },
+  "barWidget": {
+    "displayName": "Config Lock",
+    "description": "Prevent accidental bar, workspace, and dock layout changes",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}
