@@ -1,8 +1,8 @@
 # Config Lock
 
 A complete Omarchy plugin that locks accidental layout edits behind one bar
-button. It ships the guarded bar, workspaces widget, dock, and lock toggle, so
-no manual clone, patch, or shell editing is needed.
+button. It ships the guarded bar, workspaces widget, dock, and lock toggle;
+setup uses explicit Omarchy commands and does not patch Omarchy or Quickshell.
 
 While locked:
 
@@ -19,7 +19,7 @@ and `omarchy` commands keep working.
 
 Approximately 90% of this plugin's code and documentation was generated with AI
 assistance. Human effort went into defining the guard behavior, reviewing the
-changes, and testing install, disable, remove, and reinstall cycles on real
+changes, and testing install, setup, runtime guards, and removal on real
 Omarchy/Quickshell hardware. Most of the vendored QML is copied from Omarchy
 with AI-assisted guard changes; no Omarchy or Quickshell source files are
 patched.
@@ -27,13 +27,22 @@ patched.
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/Da1NOnlyCheezIt/omarchy-config-lock.git --enable --yes
+omarchy plugin add https://github.com/Da1NOnlyCheezIt/omarchy-config-lock.git --yes
+omarchy bar use io.github.da1nonlycheezit.config-lock
+omarchy plugin disable omarchy.dock
 ```
 
-On first load the plugin places its lock button in the bar, selects itself as
-the bar, and disables the stock dock so only the guarded dock runs. This is a
-one-time bootstrap keyed to the plugin version; it does not overwrite other
-settings afterward.
+You can combine the first two steps with
+`omarchy plugin add <url> --enable --yes`.
+
+The stock dock is enabled by default. This plugin also ships a dock service so
+pinning and reordering can be guarded, so leaving `omarchy.dock` enabled runs
+two docks and leaves the unguarded stock dock active. Disable `omarchy.dock` as
+shown to keep one dock and make the dock guards effective.
+
+The plugin does not edit `shell.json` automatically. Its lock button is
+injected into the bar while this plugin is selected; no manual widget placement
+is needed.
 
 ## Use
 
@@ -49,10 +58,14 @@ restarts. `omarchy toggle config-lock on|off` drives the same flag.
 
 ```bash
 omarchy plugin remove io.github.da1nonlycheezit.config-lock --yes
+omarchy bar reset
+omarchy plugin enable omarchy.dock
 ```
 
-Removal restores the previous bar selection, lock widget placement, and stock
-dock state. `omarchy plugin disable` does the same without deleting the plugin.
+Use `omarchy bar use <previous-bar>` instead of `omarchy bar reset` if you had a
+different bar selected before installing. To disable without deleting, run
+`omarchy plugin disable io.github.da1nonlycheezit.config-lock`, then restore the
+bar and stock dock as above.
 
 ## License
 
