@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.da1nonlycheezit.config-lock",
   "name": "Config Lock",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Da1NOnlyCheezIt",
   "description": "Lock accidental bar, workspace, and dock layout edits behind a bar switch.",
   "license": "MIT",
