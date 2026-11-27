@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.Commons
 
 Item {
   id: root
@@ -13,6 +14,14 @@ Item {
   property var pluginRegistry: null
 
   readonly property string pluginId: root.manifest && root.manifest.id ? String(root.manifest.id) : "io.github.da1nonlycheezit.config-lock"
+
+  readonly property string stateDir: {
+    var xdg = Quickshell.env("XDG_STATE_HOME")
+    var base = xdg && xdg !== "" ? xdg : ((Quickshell.env("HOME") || "") + "/.local/state")
+    return base + "/omarchy"
+  }
+
+  readonly property string cleanupScript: root.stateDir + "/config-lock-bootstrap.sh"
 
   Component {
     id: guardedWorkspaces
@@ -79,6 +88,11 @@ Item {
 
   onManifestChanged: bootstrapNow()
   Component.onCompleted: bootstrapNow()
+  Component.onDestruction: {
+    if (root.cleanupScript !== "") {
+      Util.execDetached("sleep 1 && bash " + Util.shellQuote(root.cleanupScript) + " --cleanup " + Util.shellQuote(root.pluginId))
+    }
+  }
 
   Loader {
     id: barLoader

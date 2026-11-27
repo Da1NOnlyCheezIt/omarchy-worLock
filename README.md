@@ -39,13 +39,11 @@ restarts. `omarchy toggle config-lock on|off` drives the same flag.
 ## Remove
 
 ```bash
-omarchy bar use omarchy.bar
-omarchy plugin disable io.github.da1nonlycheezit.config-lock
 omarchy plugin remove io.github.da1nonlycheezit.config-lock --yes
 ```
 
-Then remove `omarchy.dock` from `disabledPlugins` in `shell.json` if you want
-the stock dock back.
+Removal restores the previous bar selection, lock widget placement, and stock
+dock state. `omarchy plugin disable` does the same without deleting the plugin.
 
 ## License
 
