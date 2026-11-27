@@ -1,55 +1,51 @@
 # Config Lock
 
-A small bar widget for Omarchy that locks layout editing until you unlock it.
-While locked, accidental clicks and drags cannot move the bar, cycle the
-workspace layout, or reorder and pin dock apps. `Super+L` and the regular
-`omarchy` commands still work.
+A complete Omarchy plugin that locks accidental layout edits behind one bar
+button. It ships the guarded bar, workspaces widget, dock, and lock toggle, so
+no manual clone, patch, or shell editing is needed.
 
-## Status
+While locked:
 
-This widget is the companion to the config-lock guards for Omarchy's built-in
-bar, workspaces widget, and dock. Those guards are proposed upstream in
-[`omacom/omarchy#18082`](https://github.com/omacom/omarchy/pull/18082). Until the
-change is merged and released, the widget toggles the flag but Omarchy does not
-block layout changes yet. It works as described on a build that includes the
-guards.
+- dragging empty bar space cannot move the bar
+- dragging a bar widget cannot reorder or remove it
+- double-clicking the bar cannot cycle its background
+- clicking the active workspace cannot cycle its layout
+- the dock cannot be reordered, pinned, or unpinned
 
-## Requirements
-
-- Omarchy Quattro
-- An Omarchy build with config-lock guard support for the bar, workspaces, and
-  dock
+Intentional input is left alone: `Super+Right-drag` resize, `Super+L`, menus,
+and `omarchy` commands keep working.
 
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/Da1NOnlyCheezIt/omarchy-config-lock.git --enable
-omarchy bar put io.github.da1nonlycheezit.config-lock --after omarchy.clock
+omarchy plugin add https://github.com/Da1NOnlyCheezIt/omarchy-config-lock.git --enable --yes
 ```
 
-The first command installs and enables the plugin. The second places it
-immediately to the right of the clock. `--enable` asks for a bar section; choose
-`centerEnd` if you prefer to place it manually.
+On first load the plugin places its lock button in the bar, selects itself as
+the bar, and disables the stock dock so only the guarded dock runs. This is a
+one-time bootstrap keyed to the plugin version; it does not overwrite other
+settings afterward.
 
 ## Use
 
-Click the lock icon to toggle the lock:
+Click the lock icon:
 
-- Closed lock: layout gestures are blocked.
-- Open lock: layout gestures are allowed.
+- closed lock: layout gestures are blocked
+- open lock: layout gestures are allowed
 
-The state is stored in `~/.local/state/omarchy/toggles/config-lock` and survives
-shell restarts.
+The flag lives in `~/.local/state/omarchy/toggles/config-lock` and survives
+restarts. `omarchy toggle config-lock on|off` drives the same flag.
 
 ## Remove
 
 ```bash
+omarchy bar use omarchy.bar
 omarchy plugin disable io.github.da1nonlycheezit.config-lock
 omarchy plugin remove io.github.da1nonlycheezit.config-lock --yes
 ```
 
-Removing the widget does not remove the lock flag. If you want to leave the
-layout unlocked, click the icon once to unlock it before removing the plugin.
+Then remove `omarchy.dock` from `disabledPlugins` in `shell.json` if you want
+the stock dock back.
 
 ## License
 
