@@ -15,6 +15,15 @@ While locked:
 Intentional input is left alone: `Super+Right-drag` resize, `Super+L`, menus,
 and `omarchy` commands keep working.
 
+## AI disclosure
+
+Approximately 90% of this plugin's code and documentation was generated with AI
+assistance. Human effort went into defining the guard behavior, reviewing the
+changes, and testing install, disable, remove, and reinstall cycles on real
+Omarchy/Quickshell hardware. Most of the vendored QML is copied from Omarchy
+with AI-assisted guard changes; no Omarchy or Quickshell source files are
+patched.
+
 ## Install
 
 ```bash
