@@ -20,9 +20,8 @@ and `omarchy` commands keep working.
 
 worLock targets Omarchy Quattro with its bundled Quickshell and Hyprland stack.
 It has no additional package dependencies, install script, network downloads,
-or privileged operations. The GitHub repository URL keeps the original
-`omarchy-config-lock.git` name; the plugin ID is
-`io.github.da1nonlycheezit.worlock`.
+or privileged operations. The repository is `omarchy-worLock.git`; the plugin
+ID is `io.github.da1nonlycheezit.worlock`.
 
 ## AI disclosure
 
@@ -36,7 +35,7 @@ patched.
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/Da1NOnlyCheezIt/omarchy-config-lock.git --yes
+omarchy plugin add https://github.com/Da1NOnlyCheezIt/omarchy-worLock.git --yes
 omarchy bar use io.github.da1nonlycheezit.worlock
 omarchy plugin disable omarchy.dock
 ```
