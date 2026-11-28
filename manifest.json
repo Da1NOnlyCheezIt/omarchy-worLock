@@ -21,6 +21,6 @@
     "description": "Prevent accidental bar, workspace, and dock layout changes",
     "category": "System",
     "allowMultiple": false,
-    "defaultSection": "centerEnd"
+    "defaultSection": "center"
   }
 }
