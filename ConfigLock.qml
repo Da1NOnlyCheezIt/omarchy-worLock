@@ -6,7 +6,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "io.github.da1nonlycheezit.config-lock"
+  moduleName: "io.github.da1nonlycheezit.worlock"
 
   // Mirrors the shared `config-lock` flag. Presence of the file means the
   // bar, workspace, and dock layout gestures are locked.

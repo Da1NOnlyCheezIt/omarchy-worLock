@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "io.github.da1nonlycheezit.config-lock",
-  "name": "Config Lock",
-  "version": "1.2.0",
+  "id": "io.github.da1nonlycheezit.worlock",
+  "name": "worLock",
+  "version": "2.0.0",
   "author": "Da1NOnlyCheezIt",
-  "description": "Lock accidental bar, workspace, and dock layout edits behind a bar switch. Manual setup; no automatic shell config writes. AI disclosure: ~90% AI-generated code/docs, human-reviewed and tested.",
+  "description": "worLock locks accidental bar, workspace, and dock layout edits behind a bar switch. Manual setup; no automatic shell config writes. AI disclosure: ~90% AI-generated code/docs, human-reviewed and tested.",
   "license": "MIT",
   "kinds": [
     "bar",
@@ -17,7 +17,7 @@
     "service": "Dock.qml"
   },
   "barWidget": {
-    "displayName": "Config Lock",
+    "displayName": "worLock",
     "description": "Prevent accidental bar, workspace, and dock layout changes",
     "category": "System",
     "allowMultiple": false,
