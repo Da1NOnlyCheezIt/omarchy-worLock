@@ -18,6 +18,11 @@ Item {
     Workspaces {}
   }
 
+  Component {
+    id: configLockWidget
+    ConfigLock {}
+  }
+
   function buildWidgets() {
     var source = root.barWidgetRegistry && root.barWidgetRegistry.widgets ? root.barWidgetRegistry.widgets : {}
     var result = {}
@@ -25,6 +30,13 @@ Item {
     result["omarchy.workspaces"] = {
       component: guardedWorkspaces,
       metadata: source["omarchy.workspaces"] && source["omarchy.workspaces"].metadata ? source["omarchy.workspaces"].metadata : ({})
+    }
+    var lockEntry = source[root.pluginId]
+    if (!lockEntry || !lockEntry.component) {
+      result[root.pluginId] = {
+        component: configLockWidget,
+        metadata: lockEntry && lockEntry.metadata ? lockEntry.metadata : (root.manifest && root.manifest.barWidget ? root.manifest.barWidget : ({}))
+      }
     }
     return result
   }
@@ -36,6 +48,12 @@ Item {
       revision: host ? host.revision : 0,
       metadataFor: function(id) {
         return host && typeof host.metadataFor === "function" ? host.metadataFor(String(id)) : null
+      },
+      has: function(id) {
+        return host && typeof host.has === "function" ? host.has(String(id)) : false
+      },
+      availableIds: function() {
+        return host && typeof host.availableIds === "function" ? host.availableIds() : []
       }
     }
   }
@@ -63,6 +81,21 @@ Item {
   }
 
   readonly property var effectiveBarConfig: root.buildBarConfig()
+
+  readonly property bool barHidden: barLoader.item ? barLoader.item.barHidden === true : false
+  readonly property int barSize: barLoader.item ? barLoader.item.barSize : 0
+  readonly property var screenBarSizes: barLoader.item ? barLoader.item.screenBarSizes : ({})
+  readonly property string fontFamily: barLoader.item ? String(barLoader.item.fontFamily || "") : ""
+  readonly property string position: barLoader.item ? String(barLoader.item.position || "top") : "top"
+
+  function summonBarWidget(id) { return barLoader.item ? barLoader.item.summonBarWidget(id) : false }
+  function hideBarWidget(id) { return barLoader.item ? barLoader.item.hideBarWidget(id) : false }
+  function isBarWidgetOpen(id) { return barLoader.item ? barLoader.item.isBarWidgetOpen(id) : false }
+  function panelWidgetIdAt(section, index) { return barLoader.item ? barLoader.item.panelWidgetIdAt(section, index) : "" }
+  function drawn() { return barLoader.item ? barLoader.item.drawn() : true }
+  function cycleBackground() { if (barLoader.item) barLoader.item.cycleBackground() }
+  function debugBarGeometry() { return barLoader.item ? barLoader.item.debugBarGeometry() : [] }
+  function widgetSpans() { return barLoader.item ? barLoader.item.widgetSpans() : "" }
 
   Loader {
     id: barLoader
