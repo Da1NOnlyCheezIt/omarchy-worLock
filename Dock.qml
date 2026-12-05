@@ -1,3 +1,6 @@
+// Copyright (c) 2025-2026 Basecamp (Omarchy)
+// Copyright (c) 2026 Da1NOnlyCheezIt
+// SPDX-License-Identifier: MIT
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -17,7 +20,17 @@ Item {
   property var manifest: null
 
   readonly property var appLibrary: shell ? shell.appLibrary : null
-  property var localShellConfig: ({})
+
+  function parseShellConfig(raw) {
+    try {
+      var parsed = JSON.parse(String(raw || ""))
+      return parsed && typeof parsed === "object" ? parsed : ({})
+    } catch (e) {
+      return ({})
+    }
+  }
+
+  property var localShellConfig: parseShellConfig(shellConfigFile.text())
 
   FileView {
     id: shellConfigFile
@@ -25,16 +38,15 @@ Item {
     blockLoading: true
     watchChanges: true
     printErrors: false
-    onLoaded: {
-      try {
-        root.localShellConfig = JSON.parse(text())
-      } catch (e) {}
-    }
+    onLoaded: root.localShellConfig = root.parseShellConfig(text())
     onFileChanged: reload()
   }
 
-  readonly property var effectiveShellConfig: (shell && shell.shellConfig && Object.keys(shell.shellConfig).length > 0) ? shell.shellConfig : root.localShellConfig
-  readonly property var dockConfig: effectiveShellConfig && effectiveShellConfig.dock ? effectiveShellConfig.dock : ({})
+  readonly property var dockConfig: {
+    if (shell && shell.shellConfig && shell.shellConfig.dock) return shell.shellConfig.dock
+    if (root.localShellConfig && root.localShellConfig.dock) return root.localShellConfig.dock
+    return ({})
+  }
   readonly property var defaultDockConfig: shell && shell.defaultsConfig && shell.defaultsConfig.dock ? shell.defaultsConfig.dock : ({})
 
   // Mirrors the shared `config-lock` flag: while it exists, dock reordering,

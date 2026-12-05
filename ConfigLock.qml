@@ -1,3 +1,6 @@
+// Copyright (c) 2025-2026 Basecamp (Omarchy)
+// SPDX-License-Identifier: MIT
+
 import QtQuick
 import Quickshell
 import Quickshell.Io

@@ -1,3 +1,6 @@
+// Copyright (c) 2025-2026 Basecamp (Omarchy)
+// SPDX-License-Identifier: MIT
+
 // The dock's state that does not need Quickshell: where it sits, which apps it
 // shows, and which window a click brings forward.
 

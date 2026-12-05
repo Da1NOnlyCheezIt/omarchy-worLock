@@ -2,6 +2,20 @@ MIT License
 
 Copyright (c) 2026 Da1NOnlyCheezIt
 
+Upstream Omarchy Notice:
+The following files are copied from or derived from Omarchy
+(https://github.com/basecamp/omarchy), licensed under the MIT License:
+- AppGrid.qml
+- BarModel.js
+- Dock.qml
+- DockModel.js
+- DockMovePreview.qml
+- DockWindow.qml
+- GuardedBar.qml (derived from Bar.qml)
+- Workspaces.qml
+
+Copyright (c) 2025-2026 Basecamp
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

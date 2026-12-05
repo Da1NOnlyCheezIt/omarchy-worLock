@@ -1,3 +1,6 @@
+// Copyright (c) 2025-2026 Basecamp (Omarchy)
+// Copyright (c) 2026 Da1NOnlyCheezIt
+// SPDX-License-Identifier: MIT
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland

@@ -1,3 +1,5 @@
+// Copyright (c) 2025-2026 Basecamp (Omarchy)
+// SPDX-License-Identifier: MIT
 // The bar's sections in the order they run along it, and tray, drawn inside
 // the tray's drawer, as Util.barSections has them. The center box sits in
 // the middle of the bar, holding whatever the center section does as one

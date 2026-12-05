@@ -1,3 +1,6 @@
+// Copyright (c) 2025-2026 Basecamp (Omarchy)
+// Copyright (c) 2026 Da1NOnlyCheezIt
+// SPDX-License-Identifier: MIT
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
@@ -3445,8 +3448,10 @@ try {
       property var heldTarget: null
       property real pressedX: 0
       property real pressedY: 0
-      readonly property bool canReorder: root.shell && typeof root.shell.mutateShellConfig === "function"
-        && !root.configLocked
+      readonly property bool canReorder: !root.configLocked && (
+        (root.shell && typeof root.shell.mutateShellConfig === "function") ||
+        slot.moduleName === "io.github.da1nonlycheezit.worlock"
+      )
       readonly property real dragThreshold: Style.space(4)
 
       anchors.fill: parent
