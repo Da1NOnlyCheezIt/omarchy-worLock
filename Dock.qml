@@ -17,8 +17,26 @@ Item {
   property var manifest: null
 
   readonly property var appLibrary: shell ? shell.appLibrary : null
-  readonly property var dockConfig: shell && shell.shellConfig && shell.shellConfig.dock ? shell.shellConfig.dock : ({})
+  property var localShellConfig: ({})
+
+  FileView {
+    id: shellConfigFile
+    path: (Quickshell.env("HOME") || "") + "/.config/omarchy/shell.json"
+    blockLoading: true
+    watchChanges: true
+    printErrors: false
+    onLoaded: {
+      try {
+        root.localShellConfig = JSON.parse(text())
+      } catch (e) {}
+    }
+    onFileChanged: reload()
+  }
+
+  readonly property var effectiveShellConfig: (shell && shell.shellConfig && Object.keys(shell.shellConfig).length > 0) ? shell.shellConfig : root.localShellConfig
+  readonly property var dockConfig: effectiveShellConfig && effectiveShellConfig.dock ? effectiveShellConfig.dock : ({})
   readonly property var defaultDockConfig: shell && shell.defaultsConfig && shell.defaultsConfig.dock ? shell.defaultsConfig.dock : ({})
+
   // Mirrors the shared `config-lock` flag: while it exists, dock reordering,
   // pinning and unpinning are ignored.
   property bool configLocked: false

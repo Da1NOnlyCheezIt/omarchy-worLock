@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 Item {
   id: root
@@ -9,9 +10,35 @@ Item {
   property var shell: null
   property var manifest: null
   property var barWidgetRegistry: null
-  property var pluginRegistry: null
+    property var pluginRegistry: null
 
   readonly property string pluginId: root.manifest && root.manifest.id ? String(root.manifest.id) : "io.github.da1nonlycheezit.worlock"
+  property string lockRegion: "centerEnd"
+  property int lockIndex: -1
+  readonly property string placementPath: (Quickshell.env("HOME") || "") + "/.local/state/omarchy/worlock-placement.json"
+
+  FileView {
+    id: placementFile
+    path: root.placementPath
+    blockLoading: true
+    watchChanges: true
+    printErrors: false
+    onLoaded: {
+      try {
+        var data = JSON.parse(text())
+        if (data.region) root.lockRegion = String(data.region)
+        if (typeof data.index === "number") root.lockIndex = data.index
+      } catch (e) {}
+    }
+    onFileChanged: reload()
+  }
+
+  function saveLockPlacement(region, index) {
+    root.lockRegion = region
+    root.lockIndex = index
+    var json = JSON.stringify({ region: region, index: index })
+    Quickshell.execDetached(["bash", "-c", "mkdir -p \"$HOME/.local/state/omarchy\" && printf '%s' " + JSON.stringify(json) + " > \"$HOME/.local/state/omarchy/worlock-placement.json\""])
+  }
 
   Component {
     id: guardedWorkspaces
@@ -40,6 +67,8 @@ Item {
     }
     return result
   }
+
+
 
   function buildRegistry() {
     var host = root.barWidgetRegistry
@@ -70,13 +99,17 @@ Item {
       if (!Array.isArray(section)) continue
       for (var i = 0; i < section.length; i++) {
         var entry = section[i]
-        if (entry && entry.id === root.pluginId) found = true
+        var id = typeof entry === "string" ? entry : (entry && entry.id)
+        if (id === root.pluginId) found = true
       }
     }
-    if (!found) {
-      if (!Array.isArray(cfg.layout.centerEnd)) cfg.layout.centerEnd = []
-      cfg.layout.centerEnd.push({ id: root.pluginId })
+    if (!found && root.lockRegion !== "none") {
+      if (!Array.isArray(cfg.layout[root.lockRegion])) cfg.layout[root.lockRegion] = []
+      var targetList = cfg.layout[root.lockRegion]
+      var insertAt = (root.lockIndex >= 0 && root.lockIndex <= targetList.length) ? root.lockIndex : targetList.length
+      targetList.splice(insertAt, 0, { id: root.pluginId })
     }
+
     return cfg
   }
 
@@ -109,6 +142,7 @@ Item {
       item.manifest = Qt.binding(function() { return root.manifest })
       item.barWidgetRegistry = Qt.binding(function() { return root.guardedRegistry })
       item.pluginRegistry = Qt.binding(function() { return root.pluginRegistry })
+      item.lockMovedCallback = function(region, index) { root.saveLockPlacement(region, index) }
     }
   }
 }

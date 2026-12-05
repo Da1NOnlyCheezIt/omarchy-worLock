@@ -32,6 +32,8 @@ Item {
   // Manifest for the active bar option. Present for custom bars and useful for
   // diagnostics; the built-in bar does not otherwise need it.
   property var manifest: null
+  property var lockMovedCallback: null
+
   QtObject {
     id: fallbackBarWidgetRegistry
     property var widgets: ({})
@@ -1348,11 +1350,24 @@ Item {
     var into = expected[move.to.region]
     var before = move.to.index >= 0 ? into[move.to.index] : null
     expected[move.from.region].splice(move.from.index, 1)
-    into.splice(before ? into.indexOf(before) : into.length, 0, move.key)
+    var destIndex = before ? into.indexOf(before) : into.length
+    into.splice(destIndex, 0, move.key)
+
+    if (move.from.id === "io.github.da1nonlycheezit.worlock") {
+      widgetMemo.expected = expected
+      try {
+        if (typeof root.onLockMoved === "function") root.onLockMoved(move.to.region, destIndex)
+      } finally {
+        widgetMemo.expected = null
+      }
+      return
+    }
+
     writeLayout(expected, function(config) {
       BarModel.moveEntry(config, move, function(entry) { return Util.normalizeLayoutEntry(entry) })
     })
   }
+
 
   // Writes a layout edit to shell.json. Widgets keep their instances through
   // the write as long as the sections come out as `expected`.
@@ -1414,6 +1429,12 @@ Item {
     var index = list.indexOf(removal.key)
     if (index < 0) return
     list.splice(index, 1)
+
+    if (removal.id === "io.github.da1nonlycheezit.worlock") {
+      if (typeof root.onLockMoved === "function") root.onLockMoved("none", -1)
+      return
+    }
+
     writeLayout(expected, function(config) {
       BarModel.removeEntry(config, { region: removal.region, index: index, id: removal.id }, function(entry) { return Util.normalizeLayoutEntry(entry) })
     })
