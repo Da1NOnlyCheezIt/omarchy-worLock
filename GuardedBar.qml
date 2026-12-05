@@ -1355,10 +1355,9 @@ Item {
 
     if (move.from.id === "io.github.da1nonlycheezit.worlock") {
       widgetMemo.expected = expected
-      try {
-        if (typeof root.onLockMoved === "function") root.onLockMoved(move.to.region, destIndex)
-      } finally {
-        widgetMemo.expected = null
+try {
+        if (typeof root.lockMovedCallback === "function") root.lockMovedCallback(move.to.region, destIndex)
+      } finally {        widgetMemo.expected = null
       }
       return
     }
@@ -1431,7 +1430,12 @@ Item {
     list.splice(index, 1)
 
     if (removal.id === "io.github.da1nonlycheezit.worlock") {
-      if (typeof root.onLockMoved === "function") root.onLockMoved("none", -1)
+      widgetMemo.expected = expected
+      try {
+        if (typeof root.lockMovedCallback === "function") root.lockMovedCallback("none", -1)
+      } finally {
+        widgetMemo.expected = null
+      }
       return
     }
 
