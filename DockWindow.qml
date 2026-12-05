@@ -138,6 +138,7 @@ PanelWindow {
   property bool moveRequested: false
 
   function moveTo(edge) {
+    if (window.dock && window.dock.configLocked) return
     window.moveRequested = true
     window.holdOpenBriefly()
     Util.execDetached("omarchy-dock position " + edge)
@@ -619,6 +620,11 @@ PanelWindow {
 
     mouse.onReleased: function(event) {
       if (!window.movingDock || event.button !== Qt.LeftButton) return
+      if (window.dock && window.dock.configLocked) {
+        window.endMove()
+        if (window.autohide) hideTimer.restart()
+        return
+      }
       window.trackMove(appsSlot.screenPoint(event))
       var edge = window.dock ? window.dock.moveEdge : ""
       window.endMove()
@@ -759,6 +765,11 @@ PanelWindow {
 
     mouse.onReleased: function(event) {
       if (!appSlot.lifted) return
+      if (window.dock && window.dock.configLocked) {
+        appSlot.dragged = true
+        window.endDrag()
+        return
+      }
       window.dropPoint = appSlot.mapToItem(body, event.x, event.y)
       var from = window.dragIndex
       var to = window.dropIndex
