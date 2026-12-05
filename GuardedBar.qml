@@ -50,6 +50,12 @@ Item {
   // Mirrors the on-disk `config-lock` flag: while it exists, pointer gestures
   // that would rewrite the bar or workspace layout are ignored.
   property bool configLocked: false
+  onConfigLockedChanged: {
+    if (!configLocked) return
+    barRemoval = null
+    clearBarDrag()
+    clearBarMove()
+  }
   readonly property bool sessionLocked: !!(root.shell && root.shell.sessionLocked)
   property string home: Quickshell.env("HOME")
   property string stateHome: home + "/.local/state"
@@ -1348,6 +1354,7 @@ Item {
   // whatever else shares its id (BarModel.layoutWidgets).
   function landBarDrag(move) {
     clearBarDrag()
+    if (root.configLocked) return
     if (!move || JSON.stringify(layoutWidgets.sections) !== move.keys) return
     var expected = JSON.parse(move.keys)
     var into = expected[move.to.region]
@@ -1425,7 +1432,7 @@ try {
   function commitBarRemoval() {
     var removal = barRemoval
     barRemoval = null
-    if (!removal) return
+    if (!removal || root.configLocked) return
     var expected = JSON.parse(JSON.stringify(layoutWidgets.sections))
     var list = expected[removal.region] || []
     var index = list.indexOf(removal.key)
@@ -3525,7 +3532,8 @@ try {
 
         if (wasDragging) {
           suppressClick = true
-          if (root.barDragSource === slot && root.barDragRemoveArmed) root.removeBarDrag(slot)
+          if (root.configLocked) root.clearBarDrag()
+          else if (root.barDragSource === slot && root.barDragRemoveArmed) root.removeBarDrag(slot)
           else if (root.barDragSource === slot) root.settleBarDrag(slot)
           mouse.accepted = true
         } else {
