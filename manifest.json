@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.da1nonlycheezit.worlock",
   "name": "worLock",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "author": "Da1NOnlyCheezIt",
   "description": "worLock locks accidental bar, workspace, and dock layout edits behind a bar switch. Manual setup; no automatic shell config writes. AI disclosure: ~90% AI-generated code/docs, human-reviewed and tested.",
   "license": "MIT",
